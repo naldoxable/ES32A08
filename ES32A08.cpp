@@ -68,6 +68,9 @@ void ES32A08::updateRegisters(void *instance) {
       self->currentSegments = self->displayBuffer[pos];
       self->sendToShiftRegister();
     }
+
+    // Yield to the scheduler so the IDLE task can run.
+    vTaskDelay(1);
   }
 }
 
